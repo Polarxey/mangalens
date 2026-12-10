@@ -446,7 +446,8 @@ fetch("/api/info").then(r => r.json()).then(d => {
   $("#stats").innerHTML =
     `PR-AUC <i>${d.pr_auc}</i> · F1 <i>${d.f1}</i> · ` +
     `<i>${d.n_latih}</i> judul latih · ambang <i>${d.ambang}</i>`;
-  $("#nlatih").textContent = d.n_latih;
+  const nlatih = $("#nlatih");
+  if (nlatih) nlatih.textContent = d.n_latih;
 }).catch(() => { $("#stats").textContent = ""; });
 
 /* ---------- gambar hasil ---------- */
