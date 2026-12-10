@@ -1,0 +1,58 @@
+PANDUAN UNGGAH KE HUGGING FACE SPACES
+
+1. Buat akun di https://huggingface.co/join (gratis).
+
+2. Buat token: https://huggingface.co/settings/tokens
+   Pilih "New token", tipe "Write", lalu salin tokennya (mulai dengan hf_...).
+   Simpan, karena hanya tampil sekali.
+
+3. Buat Space baru: https://huggingface.co/new-space
+   - Owner            : akun kamu
+   - Space name       : mangalens
+   - SDK              : Docker
+   - Docker template  : Blank
+   - Hardware         : CPU basic (gratis)
+   - Visibility       : Public
+   Lalu klik "Create Space".
+
+4. Unggah isi folder ini dari cmd. Ganti NAMA_AKUN dengan username HF kamu.
+
+   cd /d D:\mangalens-hf
+   git init -b main
+   git add .
+   git commit -m "Mangalens"
+   git remote add origin https://huggingface.co/spaces/NAMA_AKUN/mangalens
+   git push -u origin main
+
+   Saat diminta username: isi username HF kamu.
+   Saat diminta password: tempel token hf_... tadi (bukan password akun).
+
+5. Tunggu. Di tab "App" akan terlihat proses build (Build, Running).
+   Build pertama sekitar 5 sampai 10 menit karena memasang pandas dan xgboost.
+
+6. Alamat yang dibagikan:
+   Halaman Space : https://huggingface.co/spaces/NAMA_AKUN/mangalens
+   Aplikasi      : https://NAMA_AKUN-mangalens.hf.space
+
+   Yang dibagikan untuk dilihat orang biasanya yang kedua.
+
+MEMPERBARUI SETELAH DIUBAH
+
+   cd /d D:\mangalens-hf
+   git add .
+   git commit -m "perubahan"
+   git push
+
+MENGUJI DI LAPTOP SEBELUM UNGGAH (opsional)
+
+   docker build -t mangalens:hf .
+   docker run -p 7867:7860 mangalens:hf
+
+   Lalu buka http://127.0.0.1:7867
+
+CATATAN
+
+- Berkas di folder ini sudah diuji: halaman, gambar sampul, huruf, dan
+  hasil prediksinya sama dengan versi yang berjalan di laptop.
+- Jangan menaruh token di dalam folder ini. Token hanya dipakai saat push.
+- Kalau ingin menghapus image uji dari laptop: docker rmi mangalens:hf
